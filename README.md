@@ -1,100 +1,50 @@
-# all-in-project-skill-lite（1.7.0）
+# All-in-Project 2.0
 
-面向个人、小项目和单仓库多人协作的轻量项目全生命周期 Skill。
+让简单修改走短流程，复杂功能按原始需求逐项验收。适用于一个人维护项目、单仓多人协作和需要跨会话继续的开发任务。只做评估时不改项目；获得实施授权后，在约定范围内推进。**通过验收不等于获准合并或上线。**
 
-仓库只暴露一个入口 `SKILL.md`。入口根据完整 `$ARGUMENTS` 分派到 `references/` 中的内部流程规则，覆盖项目初始化、遗留项目接入、开发、需求评估与修改、Bug 修复、跨模块需求协调、重构、代码审查、多人协作、Goal 监工、最小上线评估、版本切分和前端页面/视觉规划。
+[下载 2.0.0 安装包](https://github.com/shuaimouls/all-in-project-skill-lite/raw/refs/heads/main/dist/all-in-project-2.0.0.zip) · [技能入口](SKILL.md) · [运行时手册](references/runtime.md) · [1.7.0 历史快照](https://github.com/shuaimouls/all-in-project-skill-lite/tree/cac1e1d3820f353a579489bbf86417af743ee76c)
 
-默认采用单人串行流程；跨模块需求协调通过需求包级第 0 层拆解、委派和验收；Goal 模式通过启动时逐项确认的精确授权合同连续推进，推进中按升级分级处理用户输入——阻断级立即问、决策级攒到检查点批量问、可自主解决事项不打断。合同外写入、合并、推送、删除或历史改写仍保留明确门禁。
+## 安装与升级
 
-## 内部流程
+推荐使用上方 **安装包**，解压后把整个 `all-in-project/` 文件夹放到宿主使用的技能目录。保留 `SKILL.md`、`references/`、`templates/` 和 `scripts/` 的相对位置。已有同名目录时先比较差异，不覆盖本地改动。
 
-- 项目初始化与遗留项目接入
-- 项目开发
-- 需求评估与需求修改
-- Bug 修复
-- 重构协调与重构机会寻找
-- 文档与项目同步检查
-- 陈旧项目文档更新（旧约定/骨架化文档迁移到新约定）
-- 代码审查（按 L0/L1/L2 改动风险分级）
-- 多人协作与分支合并
-- 多需求协调
-- Goal 监工
-- 最小上线标准评估与版本功能分割
-- 前端页面规划与视觉统一
+|宿主|常用个人技能目录|
+|---|---|
+|Hermes|`~/.hermes/skills/all-in-project/`（自定义 profile 以实际技能目录为准）|
+|Claude Code|`~/.claude/skills/all-in-project/`|
+|Codex|`~/.agents/skills/all-in-project/`|
 
-这些是根入口按需加载的内部规则，**不是独立可调用的 skills**。请只调用 `/all-in-project-skill-lite`，不要调用 `/项目开发`、`/Goal监工`，也不要调用 `Skill(项目开发)` 或 `Skill(Goal监工)`。
+仓库名仍为 `all-in-project-skill-lite`，新版技能名为 **`all-in-project`**。原 1.x 的备忘录、需求与架构、进度和 vault 不需要批量改名。1.x 参考文档保留原路径以兼容旧链接，2.0 仅按新版入口列出的路径使用。安装包只包含 2.0 文件；仓库入口额外附有公开配置说明。
 
-## 目录结构
+安装包 SHA-256：`7a361f30e57347679fdc4fec8d0b4f671f2eb5d23a9139b0132f78181d9632cb`
 
-```text
-all-in-project-skill-lite/
-├── SKILL.md                         # 唯一公开入口；根据 $ARGUMENTS 路由
-├── README.md
-└── references/                      # 仅供入口通过 Read 加载
-    ├── shared-contract.md
-    ├── goal-monitor.md
-    ├── project-init.md
-    ├── legacy-project-onboarding.md
-    ├── project-development.md
-    ├── requirement-assessment.md
-    ├── requirement-change.md
-    ├── refactor-coordination.md
-    ├── bug-fix.md
-    ├── docs-sync-check.md
-    ├── refactor-opportunity.md
-    ├── code-review.md
-    ├── branch-merge.md
-    ├── stale-docs-update.md
-    ├── multi-agent-collaboration.md
-    ├── multi-requirement-coordination.md
-    ├── minimum-launch-assessment.md
-    ├── version-splitting.md
-    ├── frontend-page-planning.md
-    └── frontend-visual-unification.md
+## 直接使用
+
+在支持斜杠命令的宿主中使用 `/all-in-project`；也可以用自然语言指定 AIP 2.0。
+
+|示例|路径|
+|---|---|
+|只看报错原因，先不要修改。|[只读评估](references/audit.md)|
+|改一下按钮文字，行为不变。|[Quick](references/quick.md)|
+|修复导出空表时报错，补回归。|[Standard](references/standard.md)|
+|导出只包含当前筛选的订单，无权用户不能读取。|[Feature](references/change.md)|
+|按已确认的目标拆分多模块工作，检查依赖，最后联调。|[Complex](references/goal.md)|
+|上次中断了，先核实已完成的部分。|[断点恢复](references/resume.md)|
+
+风险与改动量分开判断。一行计费公式也要检查行为边界；纯文案改动不需要先写整套方案。
+
+## 可选的本地助手
+
+只使用文字工作流无需额外依赖。脚本使用 Python 3.11+ 标准库；状态操作需要 Git、POSIX 和可信、干净且已有提交的工作树。以下示例只给建议，不执行派工：
+
+```sh
+python3 -B scripts/aip.py --version
+python3 -B scripts/aip.py route '只评估退款需求，不改代码'
+python3 -B scripts/aip.py plan templates/goal.json --done api --done ui
 ```
 
-## 快捷安装
+`check` 不是沙箱，只运行操作者明确指定的受信命令。程序不能证明审查者身份，也不能判断断言是否充分；即使命令退出 0，缺少逐项观察仍不能完成。参见 [操作说明](references/runtime.md)、[变更模板](templates/change.md) 和 [宿主适配](references/adapters.md)。
 
-使用第三方 `skills` CLI 安装到 Claude Code 的用户级 Skills 目录：
+## 验证范围
 
-```bash
-npx skills add shuaimouls/all-in-project-skill-lite --global --agent claude-code --yes
-```
-
-`skills` CLI 由 Vercel Labs 维护，并非 Anthropic 官方工具。Claude Code 目前没有用于安装任意 GitHub Skills 仓库的 `claude skills install` 命令。
-
-## 手动安装
-
-macOS、Linux 或 Git Bash：
-
-```bash
-mkdir -p "$HOME/.claude/skills" && \
-git clone --depth 1 https://github.com/shuaimouls/all-in-project-skill-lite.git \
-  "$HOME/.claude/skills/all-in-project-skill-lite"
-```
-
-Windows PowerShell：
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-git clone --depth 1 https://github.com/shuaimouls/all-in-project-skill-lite.git "$HOME\.claude\skills\all-in-project-skill-lite"
-```
-
-请保留仓库的完整目录结构：根 `SKILL.md` 依赖 `references/` 内部规则，但只有根入口可被调用。
-
-## 使用示例
-
-在 Claude Code 中调用 `/all-in-project-skill-lite` 后按自然语言描述任务，例如：
-
-```text
-先把一个涉及认证、订单和通知的发布需求拆解、排依赖并协调多个 Agent。
-文档和 vault 已完备，启动 Goal 监工推进 V0 到完成。
-有 4 个可执行 vault，评估最快上线范围并拆分 V0/V1/V2。
-先规划页面和导航，再生成 3 个离线视觉方向供选择。
-审查 feature/auth 相对 develop 的改动。
-登录接口返回 500，按 Bug 修复流程处理。
-检查项目文档与当前实现是否一致，先不要修改。
-这是旧版 skill 生成的项目，把文档按新约定更新。
-```
-
-入口路由、安全门禁与内部流程映射见 [SKILL.md](SKILL.md)。
+2.0.0 在 Python 3.11 与 3.14 下分别通过同一套 32 项测试；52 条离线路由回放通过。已用临时 Git 仓验证越界、缺证、断点恢复、完成及快照失效，已验证 Hermes 装载。其他宿主仅提供适配说明。离线路由结果不等于模型触发率或 Token 节省率。

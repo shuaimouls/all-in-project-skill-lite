@@ -1,0 +1,17 @@
+{
+  "goal": "订单页导出沿用当前筛选，其他用户不可读取结果",
+  "mode": "Feature",
+  "risk": "high",
+  "scope": ["src/orders/", "ui/orders/", "tests/orders/"],
+  "criteria": {
+    "AC-1": "筛选结果与 CSV 行集合一致，包括空列表",
+    "AC-2": "无权限的用户无法取得导出内容"
+  },
+  "limit": 2,
+  "budget": 6,
+  "tasks": [
+    {"id":"api", "owner":"backend", "writes":["src/orders/"], "resources":["orders-db"]},
+    {"id":"ui", "owner":"frontend", "writes":["ui/orders/"]},
+    {"id":"integration", "owner":"integration", "after":["api", "ui"], "reads":["src/orders/", "ui/orders/"], "writes":["tests/orders/"], "resources":["orders-db"]}
+  ]
+}
